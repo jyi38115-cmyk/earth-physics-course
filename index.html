@@ -1,0 +1,3575 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>地球物理通論｜115-1 互動式課程介紹 — 臺北市立大學地生系</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='16' fill='%23E5F4F2' stroke='%230F766E' stroke-width='2.5'/%3E%3Cpath d='M3 18C8 14 13 21 18 17C23 13 28 19 33 15' fill='none' stroke='%23D95D39' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M5 24C10 21 14 26 19 23C24 20 28 24 31 22' fill='none' stroke='%230F766E' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='11' r='2.8' fill='%23C47F17'/%3E%3C/svg%3E" />
+  <meta name="description" content="臺北市立大學地球環境暨生物資源學系「地球物理通論」115學年第1學期互動式課程介紹。結合地球物理知識、英文句型分析與 AI Agent 實作，附 18 週互動課表、地球內部探測模擬與成績試算器。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #FAF8F4;
+      --bg-surface: #FFFFFF;
+      --bg-tint: #F2EFE8;
+      --bg-tint-strong: #EAE5DA;
+
+      --ink: #17232B;
+      --ink-secondary: #4B5B66;
+      --ink-muted: #6C7B85;
+      --line: #E0DAD0;
+      --line-strong: #CFC7B9;
+
+      --teal: #0F766E;
+      --teal-dark: #0A5852;
+      --teal-soft: #E5F4F2;
+      --teal-mid: #14B8A6;
+
+      --coral: #D95D39;
+      --coral-soft: #FCEEE9;
+
+      --amber: #C47F17;
+      --amber-soft: #FDF3E1;
+
+      --blue: #2B5E8C;
+      --blue-soft: #EAF2F9;
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 999px;
+
+      --shadow-sm: 0 2px 8px rgba(23, 35, 43, 0.04);
+      --shadow-md: 0 10px 30px rgba(23, 35, 43, 0.06);
+      --shadow-lg: 0 18px 44px rgba(23, 35, 43, 0.08);
+
+      --font-sans: "Plus Jakarta Sans", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --nav-h: 68px;
+      --container: 1140px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-h) + 20px);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--ink);
+      line-height: 1.72;
+      font-size: 15.5px;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    img, svg {
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      background: rgba(250, 248, 244, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding-left: 10px;
+      border-left: 1px solid var(--line-strong);
+      margin-left: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--teal);
+      background: var(--teal-soft);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--ink);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: transform 0.2s var(--ease), background-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      background: var(--teal);
+      transform: translateY(-1px);
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .scroll-progress {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--teal), var(--coral));
+      transition: width 0.08s linear;
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: var(--nav-h);
+      left: 0;
+      right: 0;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--line);
+      padding: 16px 24px 22px;
+      box-shadow: var(--shadow-md);
+      z-index: 99;
+    }
+
+    .mobile-menu.open {
+      display: block;
+      animation: slideDown 0.22s var(--ease);
+    }
+
+    .mobile-menu a {
+      display: block;
+      padding: 11px 8px;
+      border-bottom: 1px solid var(--bg-tint);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .mobile-menu a:last-child {
+      border-bottom: none;
+      margin-top: 8px;
+      color: var(--teal);
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 14.5px;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: var(--teal-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(15, 118, 110, 0.26);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+      transform: translateY(-2px);
+    }
+
+    .btn-coral {
+      background: var(--coral);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(217, 93, 57, 0.22);
+    }
+
+    .btn-coral:hover {
+      background: #C04D2B;
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      padding: 8px 15px;
+      font-size: 13px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 52px 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--teal);
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-eyebrow .sep {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--line-strong);
+    }
+
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .hero-en {
+      display: block;
+      font-size: clamp(0.95rem, 1.6vw, 1.12rem);
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 8px;
+    }
+
+    .hero-desc {
+      margin: 0 0 28px;
+      font-size: 16.5px;
+      color: var(--ink-secondary);
+      max-width: 520px;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    .stat-num {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-weight: 500;
+      margin-top: 3px;
+    }
+
+    /* Interactive Hero Lab */
+    .lab-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .lab-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #FCFBF8;
+    }
+
+    .lab-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lab-tabs {
+      display: inline-flex;
+      background: var(--bg-tint);
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      gap: 2px;
+    }
+
+    .lab-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .lab-tab.active {
+      background: var(--bg-surface);
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(23, 35, 43, 0.08);
+    }
+
+    .lab-stage {
+      position: relative;
+      background: linear-gradient(180deg, #EAF4F4 0%, #F7F4EC 52%);
+      padding: 0;
+    }
+
+    .lab-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .wave-arc {
+      opacity: 0;
+      transform-origin: 96px 126px;
+    }
+
+    .lab-stage.animating-seismic .wave-arc {
+      animation: wavePulse 1.6s ease-out forwards;
+    }
+
+    .lab-stage.animating-seismic .wave-arc.delay-1 {
+      animation-delay: 0.22s;
+    }
+
+    .lab-stage.animating-seismic .wave-arc.delay-2 {
+      animation-delay: 0.44s;
+    }
+
+    @keyframes wavePulse {
+      0% { opacity: 0.9; transform: scale(0.18); stroke-width: 4; }
+      75% { opacity: 0.45; }
+      100% { opacity: 0; transform: scale(1.42); stroke-width: 1.5; }
+    }
+
+    .ray-path {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      transition: stroke-dashoffset 1.1s var(--ease);
+    }
+
+    .lab-stage.animating-seismic .ray-path {
+      stroke-dashoffset: 0;
+    }
+
+    .station-ping {
+      opacity: 0;
+    }
+
+    .lab-stage.animating-seismic .station-ping-1 {
+      animation: pingStation 0.55s ease-out 0.35s forwards;
+    }
+    .lab-stage.animating-seismic .station-ping-2 {
+      animation: pingStation 0.55s ease-out 0.58s forwards;
+    }
+    .lab-stage.animating-seismic .station-ping-3 {
+      animation: pingStation 0.55s ease-out 0.82s forwards;
+    }
+    .lab-stage.animating-seismic .station-ping-4 {
+      animation: pingStation 0.55s ease-out 1.05s forwards;
+    }
+
+    @keyframes pingStation {
+      0% { opacity: 1; r: 5; }
+      100% { opacity: 0; r: 17; }
+    }
+
+    .heat-plume {
+      transition: opacity 0.5s ease, transform 0.8s var(--ease);
+    }
+
+    .lab-stage.heat-active .heat-plume {
+      animation: riseHeat 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes riseHeat {
+      from { transform: translateY(3px); opacity: 0.7; }
+      to { transform: translateY(-6px); opacity: 1; }
+    }
+
+    .lab-footer {
+      padding: 15px 20px 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-surface);
+    }
+
+    .lab-caption {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      flex: 1 1 220px;
+      line-height: 1.55;
+    }
+
+    .lab-caption strong {
+      color: var(--ink);
+    }
+
+    .lab-week-ref {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal);
+      margin-top: 2px;
+    }
+
+    /* Section Defaults */
+    .section {
+      padding: 74px 0;
+    }
+
+    .section-tint {
+      background: var(--bg-tint);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .section-kicker {
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(1.7rem, 3vw, 2.25rem);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.22;
+      color: var(--ink);
+    }
+
+    .section-sub {
+      margin: 8px 0 0;
+      font-size: 15.5px;
+      color: var(--ink-secondary);
+      max-width: 620px;
+    }
+
+    /* Quick Facts Strip */
+    .facts-band {
+      padding: 12px 0 60px;
+    }
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .fact-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s var(--ease), border-color 0.22s ease;
+    }
+
+    .fact-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--line-strong);
+    }
+
+    .fact-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .fact-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .fact-value {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .fact-note {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin-top: 6px;
+      line-height: 1.55;
+    }
+
+    /* Core Pillars */
+    .pillar-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .pillar-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 22px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1.5px solid var(--line);
+      color: var(--ink-secondary);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.22s var(--ease);
+    }
+
+    .pillar-tab:hover {
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+
+    .pillar-tab.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+      box-shadow: var(--shadow-md);
+    }
+
+    .pillar-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(23, 35, 43, 0.08);
+    }
+
+    .pillar-tab.active .pillar-num {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+
+    .pillar-panel {
+      display: none;
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      animation: fadeUp 0.28s var(--ease);
+    }
+
+    .pillar-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .pillar-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .pillar-intro h3 {
+      margin: 0 0 12px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .pillar-intro p {
+      margin: 0 0 18px;
+      color: var(--ink-secondary);
+    }
+
+    .method-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--bg-tint);
+      color: var(--ink-secondary);
+    }
+
+    .tag-teal { background: var(--teal-soft); color: var(--teal-dark); }
+    .tag-coral { background: var(--coral-soft); color: #B24423; }
+    .tag-amber { background: var(--amber-soft); color: #96600C; }
+    .tag-blue { background: var(--blue-soft); color: var(--blue); }
+
+    /* Topic Chips in Pillar 1 */
+    .topic-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .topic-chip {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--line);
+      background: var(--bg-page);
+      color: var(--ink-secondary);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .topic-chip:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .topic-chip.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+
+    .topic-detail {
+      background: var(--bg-page);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+    }
+
+    .topic-detail-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .topic-detail h4 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .topic-detail .topic-en {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--teal);
+      font-weight: 600;
+    }
+
+    .topic-detail p {
+      margin: 0 0 14px;
+      color: var(--ink-secondary);
+      font-size: 14.5px;
+    }
+
+    .topic-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      border-top: 1px dashed var(--line-strong);
+      padding-top: 12px;
+    }
+
+    .topic-meta strong {
+      color: var(--ink);
+    }
+
+    /* English Dissector in Pillar 2 */
+    .role-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .role-chip {
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-strong);
+      background: var(--bg-page);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .role-chip.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    .en-example-box {
+      background: var(--bg-page);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+    }
+
+    .en-sentence {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      margin-bottom: 10px;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .en-sentence:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .en-word {
+      display: inline-block;
+      padding: 0 5px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+      background: var(--amber-soft);
+      color: #855208;
+      border-bottom: 2px solid #E3B05B;
+      transition: background-color 0.15s ease;
+    }
+
+    .en-word:hover, .en-word.active {
+      background: #F6DA9D;
+    }
+
+    .vocab-callout {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--blue-soft);
+      color: var(--ink);
+      font-size: 13.5px;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .role-explain {
+      margin-top: 14px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      padding-top: 12px;
+      border-top: 1px dashed var(--line-strong);
+    }
+
+    /* Digital & AI Tools in Pillar 3 */
+    .toolkit-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .toolkit-col {
+      background: var(--bg-page);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .toolkit-col h4 {
+      margin: 0 0 12px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tool-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tool-badge {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      font-family: var(--font-mono);
+    }
+
+    .ai-flow-box {
+      background: var(--bg-page);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+    }
+
+    .ai-flow-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .ai-flow-switch {
+      display: inline-flex;
+      gap: 6px;
+      background: var(--bg-tint-strong);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+    }
+
+    .flow-mode-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .flow-mode-btn.active {
+      background: var(--bg-surface);
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(23, 35, 43, 0.08);
+    }
+
+    .flow-track {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .flow-node {
+      flex: 1 1 140px;
+      min-width: 125px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1.5px solid var(--line);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.22s var(--ease);
+    }
+
+    .flow-node .node-step {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .flow-node .node-name {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .flow-node.active {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(15, 118, 110, 0.14);
+    }
+
+    .flow-node.active .node-step {
+      color: var(--teal-dark);
+    }
+
+    .flow-arrow {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      flex: 0 0 auto;
+      user-select: none;
+    }
+
+    .flow-desc {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    .flow-desc strong {
+      color: var(--teal-dark);
+    }
+
+    /* Syllabus Section */
+    .syllabus-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-strong);
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .filter-pill.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+
+    .search-view-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 420px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 16px 10px 40px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-strong);
+      background: var(--bg-surface);
+      color: var(--ink);
+      font-size: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      background: var(--bg-tint-strong);
+      padding: 3px;
+      border-radius: var(--radius-pill);
+    }
+
+    .view-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+
+    .view-btn.active {
+      background: var(--bg-surface);
+      color: var(--ink);
+      box-shadow: 0 2px 5px rgba(23, 35, 43, 0.08);
+    }
+
+    /* Progress Tracker Bar */
+    .tracker-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      margin-bottom: 22px;
+      font-size: 13.5px;
+    }
+
+    .tracker-label {
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .tracker-track {
+      flex: 1 1 180px;
+      height: 8px;
+      background: var(--bg-tint);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .tracker-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--teal), var(--teal-mid));
+      border-radius: var(--radius-pill);
+      transition: width 0.35s var(--ease);
+    }
+
+    .tracker-count {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--teal);
+      white-space: nowrap;
+    }
+
+    .tracker-reset {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 2px 4px;
+    }
+
+    .tracker-reset:hover {
+      color: var(--coral);
+    }
+
+    /* Syllabus Views */
+    .syllabus-list.timeline-view {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .syllabus-list.grid-view {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .week-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s var(--ease);
+      overflow: hidden;
+    }
+
+    .week-item:hover {
+      border-color: var(--line-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .week-item.done {
+      background: #F6FBF9;
+      border-color: #C2DFDA;
+    }
+
+    .week-head {
+      display: grid;
+      grid-template-columns: 34px 86px minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      padding: 16px 18px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .week-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 2px solid var(--line-strong);
+      background: var(--bg-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: transparent;
+      transition: all 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .week-check:hover {
+      border-color: var(--teal);
+    }
+
+    .week-item.done .week-check {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+
+    .week-badge {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .week-num {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    .week-date {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .week-main {
+      min-width: 0;
+    }
+
+    .week-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.4;
+      margin-bottom: 5px;
+    }
+
+    .week-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .week-chevron {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-muted);
+      transition: transform 0.25s var(--ease), background-color 0.2s ease;
+    }
+
+    .week-item.expanded .week-chevron {
+      transform: rotate(180deg);
+      background: var(--bg-tint);
+      color: var(--ink);
+    }
+
+    .week-body {
+      display: none;
+      padding: 0 18px 18px 66px;
+      border-top: 1px dashed var(--line);
+      margin-top: -2px;
+      padding-top: 14px;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      line-height: 1.72;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .syllabus-list.grid-view .week-body {
+      padding-left: 18px;
+    }
+
+    .week-item.expanded .week-body {
+      display: block;
+    }
+
+    .week-highlight {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-page);
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 46px 24px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--radius-md);
+      color: var(--ink-secondary);
+    }
+
+    /* Assessment Section */
+    .assess-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .panel-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .donut-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .donut-stage {
+      position: relative;
+      width: 240px;
+      height: 240px;
+    }
+
+    .donut-segment {
+      fill: none;
+      stroke-width: 32;
+      cursor: pointer;
+      transition: stroke-width 0.22s var(--ease), opacity 0.2s ease;
+    }
+
+    .donut-segment.active {
+      stroke-width: 38;
+    }
+
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      text-align: center;
+    }
+
+    .donut-pct {
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .donut-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    .legend-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: var(--bg-page);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .legend-item.active {
+      background: var(--bg-surface);
+      border-color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .legend-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .legend-name {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+
+    .legend-desc {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .legend-pct {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Grade Calculator */
+    .calc-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .calc-head h3 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-btn {
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-strong);
+      background: var(--bg-page);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .slider-group {
+      margin-bottom: 18px;
+    }
+
+    .slider-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .slider-meta label {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .slider-weight {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+      margin-left: 6px;
+    }
+
+    .slider-val {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .slider-input {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-tint-strong);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .slider-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      border: 3px solid var(--teal);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+      cursor: pointer;
+    }
+
+    .slider-input.coral::-webkit-slider-thumb { border-color: var(--coral); }
+    .slider-input.amber::-webkit-slider-thumb { border-color: var(--amber); }
+
+    .result-box {
+      margin-top: 24px;
+      padding: 20px 22px;
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      border: 1px solid var(--line);
+    }
+
+    .result-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .result-score {
+      font-size: 38px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--teal);
+    }
+
+    .result-msg {
+      font-size: 14px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+    }
+
+    .grade-bar-wrap {
+      position: relative;
+      height: 12px;
+      background: var(--bg-tint-strong);
+      border-radius: var(--radius-pill);
+      overflow: visible;
+      margin-bottom: 8px;
+    }
+
+    .grade-bar-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: var(--teal);
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+
+    .pass-marker {
+      position: absolute;
+      left: 60%;
+      top: -4px;
+      bottom: -4px;
+      width: 2px;
+      background: var(--ink);
+    }
+
+    .pass-caption {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* 8-Step Learning Workflow */
+    .stepper-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 30px 32px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .stepper-rail {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .step-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 6px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: var(--bg-page);
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+      text-align: center;
+    }
+
+    .step-node:hover {
+      border-color: var(--teal);
+    }
+
+    .step-node.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(15, 118, 110, 0.2);
+    }
+
+    .step-node-num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .step-node-short {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .step-detail-box {
+      background: var(--bg-page);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 24px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .step-detail-text {
+      flex: 1 1 360px;
+    }
+
+    .step-detail-kicker {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    .step-detail-text h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .step-detail-text p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-secondary);
+    }
+
+    .step-nav-btns {
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .all-steps-grid {
+      display: none;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .all-steps-grid.open {
+      display: grid;
+    }
+
+    .mini-step {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      border: 1px solid var(--line);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .mini-step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mini-step h4 {
+      margin: 0 0 3px;
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+
+    .mini-step p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    /* Resource Callout */
+    .resource-card {
+      background: var(--ink);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 36px 40px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .resource-card h2 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .resource-card p {
+      margin: 0;
+      color: #CBD5DC;
+      max-width: 560px;
+      font-size: 15px;
+    }
+
+    .resource-url {
+      display: inline-block;
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: #98E3DB;
+      word-break: break-all;
+    }
+
+    .resource-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-light {
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .btn-light:hover {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-ghost-light:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 36px 0 44px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .footer-notice {
+      background: var(--bg-tint);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Back to top */
+    .to-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.25s var(--ease);
+      z-index: 90;
+    }
+
+    .to-top.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .to-top:hover {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s var(--ease);
+      z-index: 200;
+      box-shadow: var(--shadow-md);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .pillar-split,
+      .assess-grid {
+        grid-template-columns: 1fr;
+      }
+      .facts-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .stepper-rail {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 780px) {
+      .nav-links,
+      .nav-cta,
+      .brand-sub {
+        display: none;
+      }
+      .mobile-toggle {
+        display: inline-flex;
+      }
+      .toolkit-row,
+      .syllabus-list.grid-view,
+      .all-steps-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 36px 0 44px;
+      }
+      .hero-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .pillar-panel,
+      .panel-card,
+      .stepper-card {
+        padding: 22px 20px;
+      }
+      .resource-card {
+        padding: 26px 22px;
+      }
+      .week-head {
+        grid-template-columns: 28px 72px minmax(0, 1fr) 26px;
+        gap: 10px;
+        padding: 14px 14px;
+      }
+      .week-body {
+        padding: 12px 14px 16px 14px;
+      }
+      .flow-arrow {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .facts-grid {
+        grid-template-columns: 1fr;
+      }
+      .stepper-rail {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      .site-header, .to-top, .lab-footer button, .syllabus-controls, .tracker-bar, .step-nav-btns, .resource-actions {
+        display: none !important;
+      }
+      body { background: #fff; }
+      .week-body { display: block !important; }
+      .panel-card, .pillar-panel, .stepper-card, .lab-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="地球物理通論 首頁">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <circle cx="18" cy="18" r="16" fill="#E5F4F2" stroke="#0F766E" stroke-width="2" />
+          <path d="M2 18C7 14 13 21 18 17C23 13 29 19 34 15" stroke="#D95D39" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M4.5 24C9.5 21 14.5 26 19.5 23C24.5 20 28 24 32 22" stroke="#0F766E" stroke-width="2" stroke-linecap="round" />
+          <circle cx="18" cy="11" r="2.6" fill="#C47F17" />
+        </svg>
+        <span>地球物理通論</span>
+        <span class="brand-sub">臺北市立大學 · 115-1</span>
+      </a>
+
+      <nav aria-label="主導覽">
+        <ul class="nav-links">
+          <li><a href="#overview">課程總覽</a></li>
+          <li><a href="#pillars">三大核心</a></li>
+          <li><a href="#syllabus">18 週課表</a></li>
+          <li><a href="#assessment">評量試算</a></li>
+          <li><a href="#workflow">學習流程</a></li>
+        </ul>
+      </nav>
+
+      <a href="https://huggingface.co/spaces/cwadayi/Geophysics_class" target="_blank" rel="noopener noreferrer" class="nav-cta">
+        課程平台 <span aria-hidden="true">↗</span>
+      </a>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="開啟選單" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+    </div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-label="行動版選單">
+    <a href="#overview">課程總覽</a>
+    <a href="#pillars">三大核心</a>
+    <a href="#syllabus">18 週課表</a>
+    <a href="#assessment">評量方式與試算</a>
+    <a href="#workflow">8 步驟學習流程</a>
+    <a href="https://huggingface.co/spaces/cwadayi/Geophysics_class" target="_blank" rel="noopener noreferrer">前往課程參考平台 ↗</a>
+  </div>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <span>臺北市立大學</span>
+            <span class="sep"></span>
+            <span>地球環境暨生物資源學系 · 地生系二</span>
+            <span class="sep"></span>
+            <span class="mono">115-1</span>
+          </div>
+          <h1>
+            地球物理通論
+            <span class="hero-en">General Geophysics · Course Guide</span>
+          </h1>
+          <p class="hero-desc">
+            用地球物理方法看見看不見的地底世界！這門課結合<strong>震測、重力、地熱、地電、地磁與板塊構造</strong>，同步訓練<strong>英文句型解析</strong>與 <strong>AI Agent 實作</strong>，帶你從野外實驗一路走到互動式網頁成果發表。
+          </p>
+          <div class="hero-actions">
+            <a href="#syllabus" class="btn btn-primary">瀏覽 18 週課表</a>
+            <a href="#pillars" class="btn btn-secondary">探索三大核心能力</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <div class="stat-num">18 週</div>
+              <div class="stat-label">實作與專題歷程</div>
+            </div>
+            <div>
+              <div class="stat-num">3 大</div>
+              <div class="stat-label">知識·英文·資訊核心</div>
+            </div>
+            <div>
+              <div class="stat-num">2 場</div>
+              <div class="stat-label">校園野外探勘實驗</div>
+            </div>
+            <div>
+              <div class="stat-num">4 場</div>
+              <div class="stat-label">專家演講與參訪</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Subsurface Demo -->
+        <div class="lab-card" aria-label="地球物理探測方法互動示意">
+          <div class="lab-header">
+            <div class="lab-title">
+              <span aria-hidden="true">🧭</span> 地下探測互動小實驗
+            </div>
+            <div class="lab-tabs" role="tablist" aria-label="探測模式切換">
+              <button class="lab-tab active" data-mode="seismic" role="tab" aria-selected="true">震測折射</button>
+              <button class="lab-tab" data-mode="gravity" role="tab" aria-selected="false">重力異常</button>
+              <button class="lab-tab" data-mode="geothermal" role="tab" aria-selected="false">地熱探勘</button>
+            </div>
+          </div>
+
+          <div class="lab-stage" id="labStage">
+            <svg class="lab-svg" viewBox="0 0 540 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="地層剖面探測互動圖">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#DCEEF0" />
+                  <stop offset="100%" stop-color="#F6F3EB" />
+                </linearGradient>
+                <linearGradient id="heatGrad" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0%" stop-color="#D95D39" stop-opacity="0.95" />
+                  <stop offset="60%" stop-color="#F29E4C" stop-opacity="0.55" />
+                  <stop offset="100%" stop-color="#FDE8C8" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+
+              <!-- Sky -->
+              <rect width="540" height="128" fill="url(#skyGrad)" />
+
+              <!-- Gentle Hills -->
+              <path d="M0 124 Q90 88 180 112 T380 104 T540 120 L540 132 L0 132 Z" fill="#C9DDD9" opacity="0.65" />
+
+              <!-- Gravity Curve Overlay (Hidden by default) -->
+              <g id="layerGravityChart" style="display:none;">
+                <line x1="60" y1="52" x2="480" y2="52" stroke="#8FA2AE" stroke-width="1" stroke-dasharray="4 4" />
+                <text x="64" y="45" fill="#52626C" font-size="11" font-weight="700">重力異常曲線 Δg (mGal)</text>
+                <path id="gravityCurvePath" d="M60 52 C150 52, 200 50, 270 22 C340 50, 390 52, 480 52" fill="none" stroke="#C47F17" stroke-width="3.2" stroke-linecap="round" />
+                <circle id="gravityPeakDot" cx="270" cy="22" r="5" fill="#C47F17" />
+                <text id="gravityLabelText" x="284" y="26" fill="#96600C" font-size="11.5" font-weight="700">正異常 (高密度體)</text>
+              </g>
+
+              <!-- Surface Ground -->
+              <rect x="0" y="124" width="540" height="16" fill="#779F89" />
+              <!-- Layer 1: Topsoil / Soft Sediment -->
+              <rect x="0" y="140" width="540" height="58" fill="#E8D8BE" />
+              <text x="16" y="160" fill="#6F593D" font-size="11" font-weight="700">表土 / 沉積層 (波速較慢)</text>
+              <!-- Layer 2: Bedrock -->
+              <path d="M0 198 Q140 192 270 202 T540 196 L540 310 L0 310 Z" fill="#C9BFB0" />
+              <text x="16" y="224" fill="#4D4438" font-size="11" font-weight="700">基盤岩層 (密度與波速較高)</text>
+              <!-- Layer 3: Deep Layer -->
+              <path d="M0 264 Q180 254 360 268 T540 260 L540 310 L0 310 Z" fill="#7F8A8E" />
+              <text x="16" y="290" fill="#F1F4F5" font-size="11" font-weight="700">深部構造</text>
+
+              <!-- SEISMIC MODE ELEMENTS -->
+              <g id="modeSeismic">
+                <!-- Wave Arcs -->
+                <circle class="wave-arc" cx="96" cy="126" r="145" fill="none" stroke="#D95D39" stroke-width="3" />
+                <circle class="wave-arc delay-1" cx="96" cy="126" r="145" fill="none" stroke="#E88D4F" stroke-width="2.5" />
+                <circle class="wave-arc delay-2" cx="96" cy="126" r="145" fill="none" stroke="#0F766E" stroke-width="2" />
+
+                <!-- Refracted Ray Path -->
+                <path class="ray-path" d="M96 126 L154 196 L390 199 L448 126" fill="none" stroke="#D95D39" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+                <path class="ray-path" d="M96 126 L154 196 L304 199 L358 126" fill="none" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+
+                <!-- Source (Hammer / Shot) -->
+                <circle cx="96" cy="124" r="7" fill="#D95D39" stroke="#fff" stroke-width="2" />
+                <text x="72" y="108" fill="#B24423" font-size="11" font-weight="800">震源</text>
+
+                <!-- Geophones -->
+                <g>
+                  <circle class="station-ping station-ping-1" cx="192" cy="124" r="6" fill="none" stroke="#0F766E" stroke-width="2" />
+                  <rect x="188" y="114" width="8" height="12" rx="2" fill="#0F766E" />
+                  <text x="184" y="106" fill="#0A5852" font-size="10.5" font-weight="700">S1</text>
+
+                  <circle class="station-ping station-ping-2" cx="276" cy="124" r="6" fill="none" stroke="#0F766E" stroke-width="2" />
+                  <rect x="272" y="114" width="8" height="12" rx="2" fill="#0F766E" />
+                  <text x="268" y="106" fill="#0A5852" font-size="10.5" font-weight="700">S2</text>
+
+                  <circle class="station-ping station-ping-3" cx="358" cy="124" r="6" fill="none" stroke="#0F766E" stroke-width="2" />
+                  <rect x="354" y="114" width="8" height="12" rx="2" fill="#0F766E" />
+                  <text x="350" y="106" fill="#0A5852" font-size="10.5" font-weight="700">S3</text>
+
+                  <circle class="station-ping station-ping-4" cx="448" cy="124" r="6" fill="none" stroke="#0F766E" stroke-width="2" />
+                  <rect x="444" y="114" width="8" height="12" rx="2" fill="#0F766E" />
+                  <text x="440" y="106" fill="#0A5852" font-size="10.5" font-weight="700">S4</text>
+                </g>
+              </g>
+
+              <!-- GRAVITY MODE ELEMENTS -->
+              <g id="modeGravity" style="display:none;">
+                <ellipse id="anomalyBody" cx="270" cy="236" rx="58" ry="30" fill="#5D6B73" stroke="#36424A" stroke-width="2.5" />
+                <text id="anomalyBodyText" x="270" y="240" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">高密度岩體</text>
+                <!-- Gravity arrows -->
+                <g stroke="#C47F17" stroke-width="2" stroke-linecap="round">
+                  <line x1="270" y1="138" x2="270" y2="196" />
+                  <polyline points="264,188 270,196 276,188" fill="none" />
+                </g>
+                <!-- Gravimeter -->
+                <rect x="256" y="106" width="28" height="18" rx="4" fill="#17232B" />
+                <circle cx="270" cy="115" r="3.5" fill="#F2B84B" />
+                <text x="270" y="99" text-anchor="middle" fill="#17232B" font-size="10.5" font-weight="700">重力儀</text>
+              </g>
+
+              <!-- GEOTHERMAL MODE ELEMENTS -->
+              <g id="modeGeothermal" style="display:none;">
+                <ellipse class="heat-plume" cx="285" cy="285" rx="95" ry="44" fill="url(#heatGrad)" />
+                <path class="heat-plume" d="M245 270 Q262 215 280 185 Q300 220 315 270 Z" fill="url(#heatGrad)" />
+                <path d="M235 286 Q285 245 335 286" fill="#D95D39" opacity="0.88" />
+                <text x="285" y="280" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">高溫熱源</text>
+                <!-- Monitoring Well -->
+                <rect x="336" y="92" width="10" height="132" fill="#17232B" />
+                <rect x="339" y="92" width="4" height="130" fill="#52C3B6" />
+                <path d="M326 92 L356 92 L341 72 Z" fill="#0F766E" />
+                <text x="364" y="105" fill="#0A5852" font-size="11" font-weight="700">地熱觀測井</text>
+                <!-- Temp Contour Labels -->
+                <text x="200" y="232" fill="#B24423" font-size="11" font-weight="700">↑ 溫度梯度的變化</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="lab-footer">
+            <div class="lab-caption" id="labCaption">
+              <strong>震測折射原理：</strong>震波穿過軟硬不同地層時會發生折射，量測抵達各檢波器的時間差即可推測地層深度。
+              <div class="lab-week-ref">對應課綱：第 5–7 週（含校園野外實驗）</div>
+            </div>
+            <button class="btn btn-coral btn-sm" id="labActionBtn">觸發震波動畫</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Course Quick Facts -->
+    <section class="facts-band" id="overview" aria-label="課程基本資訊">
+      <div class="container">
+        <div class="facts-grid">
+          <div class="fact-card">
+            <div class="fact-label"><span class="fact-dot" style="background:var(--teal);"></span>授課資訊</div>
+            <div class="fact-value">陳達毅 老師</div>
+            <div class="fact-note">地生系二 · 第 115 學年第 1 學期</div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-label"><span class="fact-dot" style="background:var(--coral);"></span>課程類型</div>
+            <div class="fact-value">跨領域 · 專題導向 · 實作</div>
+            <div class="fact-note">問題導向學習，結合野外操作與 AI 工具</div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-label"><span class="fact-dot" style="background:var(--blue);"></span>STEAM 領域</div>
+            <div class="fact-value">05 自然科學、數學及統計</div>
+            <div class="fact-note">06 資訊通訊科技領域</div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-label"><span class="fact-dot" style="background:var(--amber);"></span>SDGs 指標 09</div>
+            <div class="fact-value">防災基礎設施與創新</div>
+            <div class="fact-note">促進具包容性的永續工業化及推動創新</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Three Core Pillars -->
+    <section class="section section-tint" id="pillars">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Core Objectives</div>
+            <h2 class="section-title">三大核心目標，彼此互相支援</h2>
+            <p class="section-sub">不只學地球物理理論，更把「英文拆解」與「AI 自動化工具」融入每週實作，讓知識能被真正查證、表達與展示。</p>
+          </div>
+        </div>
+
+        <div class="pillar-tabs" role="tablist" aria-label="三大核心目標切換">
+          <button class="pillar-tab active" data-pillar="geo" role="tab" aria-selected="true">
+            <span class="pillar-num">01</span>地球物理學科知識
+          </button>
+          <button class="pillar-tab" data-pillar="eng" role="tab" aria-selected="false">
+            <span class="pillar-num">02</span>英文能力培養
+          </button>
+          <button class="pillar-tab" data-pillar="ai" role="tab" aria-selected="false">
+            <span class="pillar-num">03</span>資訊與 AI 能力
+          </button>
+        </div>
+
+        <!-- Pillar 1: Geophysics Knowledge -->
+        <div class="pillar-panel active" id="panel-geo" role="tabpanel">
+          <div class="pillar-split">
+            <div class="pillar-intro">
+              <h3>熟悉地球物理方法、原理與應用</h3>
+              <p>透過多元互動方式認識地球物理的六大核心領域，培養對學科內容的興趣，也為未來從事地球物理相關工作打下基礎。</p>
+              <div style="font-size:13px;font-weight:700;color:var(--ink-muted);margin-bottom:6px;">課堂學習方式</div>
+              <div class="method-list">
+                <span class="tag tag-teal">教科書導讀</span>
+                <span class="tag tag-teal">課堂說明</span>
+                <span class="tag tag-amber">專家邀請演講</span>
+                <span class="tag tag-coral">校園野外實驗</span>
+                <span class="tag tag-blue">同學分組報告</span>
+                <span class="tag">期中考試</span>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--ink-muted);margin-bottom:10px;">點選主題探索課程重點：</div>
+              <div class="topic-chips" id="topicChips">
+                <button class="topic-chip active" data-topic="seismic">震測</button>
+                <button class="topic-chip" data-topic="gravity">重力</button>
+                <button class="topic-chip" data-topic="geothermal">地熱</button>
+                <button class="topic-chip" data-topic="geoelectric">地電</button>
+                <button class="topic-chip" data-topic="geomagnetic">地磁</button>
+                <button class="topic-chip" data-topic="plate">板塊構造</button>
+              </div>
+              <div class="topic-detail" id="topicDetail">
+                <div class="topic-detail-head">
+                  <h4 id="topicTitle">震測探勘</h4>
+                  <span class="topic-en" id="topicEn">Seismic Methods</span>
+                </div>
+                <p id="topicDesc">利用人工震源或地震波在地層中的傳播速度與折射特性，推估地下分層與構造，是最常見的地下探勘方法之一。</p>
+                <div class="topic-meta">
+                  <span><strong>相關週次：</strong><span id="topicWeeks">第 5–7 週（含折射探勘野外實驗）、第 18 週參訪</span></span>
+                  <span><strong>常見應用：</strong><span id="topicApp">工程場址調查、地下構造與防災評估</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pillar 2: English Ability -->
+        <div class="pillar-panel" id="panel-eng" role="tabpanel">
+          <div class="pillar-split">
+            <div class="pillar-intro">
+              <h3>用簡單英文說清楚科學概念</h3>
+              <p>先認識課程相關英文單字與句型，再將英文教科書內容適度改寫、逐句分析與分類。幫助你看懂「哪句在講背景、哪句在解釋原因」，並用簡潔英文介紹地球物理主題。</p>
+              <div style="font-size:13px;font-weight:700;color:var(--ink-muted);margin-bottom:8px;">句型功能分類訓練（點選查看說明）</div>
+              <div class="role-chips" id="roleChips">
+                <button class="role-chip active" data-role="bg">背景說明</button>
+                <button class="role-chip" data-role="problem">提出問題</button>
+                <button class="role-chip" data-role="reason">解釋原因</button>
+                <button class="role-chip" data-role="analysis">推理分析</button>
+                <button class="role-chip" data-role="summary">總結</button>
+              </div>
+              <div class="role-explain" id="roleExplain">
+                <strong>背景說明：</strong>交代這個主題為什麼重要、工程或科學上常在什麼情境使用這項方法。
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--ink-muted);margin-bottom:10px;">課綱作業範例：以「折射震測」為主題（點擊黃底詞彙看解釋）</div>
+              <div class="en-example-box">
+                <div class="en-sentence">
+                  <span style="color:var(--ink-muted);font-family:var(--font-mono);font-size:12px;margin-right:6px;">01</span>
+                  Find a
+                  <span class="en-word active" data-word="suitable" data-mean="適合的、合適的（形容詞）">suitable</span>
+                  <span class="en-word" data-word="location" data-mean="地點、場址（名詞）">location</span>
+                  for
+                  <span class="en-word" data-word="constructing" data-mean="建造、施工（動名詞，工程調查常用）">constructing</span>
+                </div>
+                <div class="en-sentence">
+                  <span style="color:var(--ink-muted);font-family:var(--font-mono);font-size:12px;margin-right:6px;">02</span>
+                  To understand the
+                  <span class="en-word" data-word="structure" data-mean="構造、結構（名詞，地質與地球物理核心字）">structure</span>
+                  <span class="en-word" data-word="beneath the ground" data-mean="地表下方、地下（介系詞片語，常用於探勘背景描述）">beneath the ground</span>
+                  is important,
+                </div>
+                <div class="vocab-callout" id="vocabCallout">
+                  <div><strong id="vocabTerm">suitable</strong> — <span id="vocabDef">適合的、合適的（形容詞）</span></div>
+                  <span class="tag tag-amber">點選上方標記字彙切換</span>
+                </div>
+              </div>
+              <p style="font-size:13px;color:var(--ink-muted);margin:12px 0 0;">
+                ※ 以上兩句直接取自官方課程綱要「教學方式」範例。作業要求同學用簡單句型搭配專有名詞，有條理地介紹所選主題並接受提問。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pillar 3: AI & Digital Tools -->
+        <div class="pillar-panel" id="panel-ai" role="tabpanel">
+          <div class="toolkit-row">
+            <div class="toolkit-col">
+              <h4><span style="width:9px;height:9px;border-radius:50%;background:var(--teal);display:inline-block;"></span>免費平台</h4>
+              <div class="tool-list">
+                <span class="tool-badge">GitHub</span>
+                <span class="tool-badge">Hugging Face</span>
+                <span class="tool-badge">Google Colab</span>
+              </div>
+            </div>
+            <div class="toolkit-col">
+              <h4><span style="width:9px;height:9px;border-radius:50%;background:var(--coral);display:inline-block;"></span>AI Agent 代理人</h4>
+              <div class="tool-list">
+                <span class="tool-badge">Antigravity</span>
+                <span class="tool-badge">OpenCode</span>
+                <span class="tool-badge">Hermes Agent</span>
+              </div>
+            </div>
+            <div class="toolkit-col">
+              <h4><span style="width:9px;height:9px;border-radius:50%;background:var(--blue);display:inline-block;"></span>資料庫工具</h4>
+              <div class="tool-list">
+                <span class="tool-badge">Notion</span>
+                <span class="tool-badge">Obsidian</span>
+                <span class="tool-badge">NotebookLM</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ai-flow-box">
+            <div class="ai-flow-header">
+              <div>
+                <h4 style="margin:0 0 2px;font-size:16.5px;font-weight:800;">自動化 AI 工作流程模擬</h4>
+                <div style="font-size:13px;color:var(--ink-muted);">點選流程模式或節點，看看如何讓 AI 幫你蒐集資料與製作課程網頁。</div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+                <div class="ai-flow-switch" role="tablist">
+                  <button class="flow-mode-btn active" data-flow="schedule" role="tab">排程自動蒐集</button>
+                  <button class="flow-mode-btn" data-flow="agent" role="tab">代理人協作工作流</button>
+                </div>
+                <button class="btn btn-primary btn-sm" id="runFlowBtn">逐步模擬 ▶</button>
+              </div>
+            </div>
+
+            <div class="flow-track" id="flowTrack"></div>
+            <div class="flow-desc" id="flowDesc"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 18-Week Interactive Syllabus -->
+    <section class="section" id="syllabus">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">18-Week Syllabus</div>
+            <h2 class="section-title">18 週課程地圖</h2>
+            <p class="section-sub">點擊任一週次即可展開詳細內容；左側方框可勾選紀錄你的學習進度（自動儲存在你的瀏覽器）。</p>
+          </div>
+        </div>
+
+        <div class="syllabus-controls">
+          <div class="filter-row">
+            <div class="filter-pills" id="filterPills" role="group" aria-label="課程類型篩選">
+              <button class="filter-pill active" data-cat="all">全部 (18)</button>
+              <button class="filter-pill" data-cat="knowledge">學科知識</button>
+              <button class="filter-pill" data-cat="field">野外實驗</button>
+              <button class="filter-pill" data-cat="ai">AI 與工具</button>
+              <button class="filter-pill" data-cat="talk">演講與參訪</button>
+              <button class="filter-pill" data-cat="exam">考試與發表</button>
+            </div>
+          </div>
+
+          <div class="search-view-row">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input type="search" id="syllabusSearch" class="search-input" placeholder="搜尋週次、重力、3D列印、講者..." aria-label="搜尋課程大綱" />
+            </div>
+
+            <div class="view-toggle" role="group" aria-label="檢視模式">
+              <button class="view-btn active" data-view="timeline">時間軸</button>
+              <button class="view-btn" data-view="grid">雙欄卡片</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tracker-bar" aria-live="polite">
+          <span class="tracker-label">我的學習進度</span>
+          <div class="tracker-track"><div class="tracker-fill" id="trackerFill"></div></div>
+          <span class="tracker-count" id="trackerCount">0 / 18 週</span>
+          <button class="tracker-reset" id="trackerReset" style="display:none;">清除紀錄</button>
+        </div>
+
+        <div class="syllabus-list timeline-view" id="syllabusList"></div>
+      </div>
+    </section>
+
+    <!-- Assessment & Grade Calculator -->
+    <section class="section section-tint" id="assessment">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Assessment &amp; Calculator</div>
+            <h2 class="section-title">評量方式與成績試算器</h2>
+            <p class="section-sub">作業佔比高達 50%，代表平時實作、AI 網頁報告與雙語表達是拿分關鍵！</p>
+          </div>
+        </div>
+
+        <div class="assess-grid">
+          <div class="panel-card">
+            <div class="donut-wrap">
+              <div class="donut-stage">
+                <svg viewBox="0 0 220 220" width="240" height="240" aria-label="評量佔比圓環圖">
+                  <g transform="rotate(-90 110 110)">
+                    <circle class="donut-segment active" data-seg="homework" cx="110" cy="110" r="82"
+                      stroke="#0F766E" stroke-dasharray="257.61 515.22" stroke-dashoffset="0" />
+                    <circle class="donut-segment" data-seg="midterm" cx="110" cy="110" r="82"
+                      stroke="#D95D39" stroke-dasharray="206.09 515.22" stroke-dashoffset="-257.61" />
+                    <circle class="donut-segment" data-seg="classwork" cx="110" cy="110" r="82"
+                      stroke="#C47F17" stroke-dasharray="51.52 515.22" stroke-dashoffset="-463.70" />
+                  </g>
+                </svg>
+                <div class="donut-center">
+                  <div class="donut-pct" id="donutPct">50%</div>
+                  <div class="donut-label" id="donutLabel">作業</div>
+                </div>
+              </div>
+
+              <div class="legend-list" id="legendList">
+                <div class="legend-item active" data-seg="homework">
+                  <div class="legend-left">
+                    <span class="legend-swatch" style="background:#0F766E;"></span>
+                    <div>
+                      <div class="legend-name">作業</div>
+                      <div class="legend-desc">英文拆解、AI 網頁報告、實驗與實作</div>
+                    </div>
+                  </div>
+                  <span class="legend-pct">50%</span>
+                </div>
+                <div class="legend-item" data-seg="midterm">
+                  <div class="legend-left">
+                    <span class="legend-swatch" style="background:#D95D39;"></span>
+                    <div>
+                      <div class="legend-name">期中考</div>
+                      <div class="legend-desc">第 8 週（10/28）學科知識檢核</div>
+                    </div>
+                  </div>
+                  <span class="legend-pct">40%</span>
+                </div>
+                <div class="legend-item" data-seg="classwork">
+                  <div class="legend-left">
+                    <span class="legend-swatch" style="background:#C47F17;"></span>
+                    <div>
+                      <div class="legend-name">平時成績</div>
+                      <div class="legend-desc">課堂參與、演講回饋與問答互動</div>
+                    </div>
+                  </div>
+                  <span class="legend-pct">10%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="calc-head">
+              <h3>學期總分試算器</h3>
+              <div class="preset-row">
+                <button class="preset-btn" data-preset="pass">穩穩過關</button>
+                <button class="preset-btn" data-preset="high">目標高分</button>
+                <button class="preset-btn" data-preset="rescue">作業救援</button>
+              </div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-meta">
+                <label for="slHomework">作業成績 <span class="slider-weight">× 50%</span></label>
+                <span class="slider-val" id="valHomework">85 分</span>
+              </div>
+              <input id="slHomework" class="slider-input" type="range" min="0" max="100" value="85" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-meta">
+                <label for="slMidterm">期中考成績 <span class="slider-weight">× 40%</span></label>
+                <span class="slider-val" id="valMidterm">75 分</span>
+              </div>
+              <input id="slMidterm" class="slider-input coral" type="range" min="0" max="100" value="75" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-meta">
+                <label for="slClass">平時成績 <span class="slider-weight">× 10%</span></label>
+                <span class="slider-val" id="valClass">90 分</span>
+              </div>
+              <input id="slClass" class="slider-input amber" type="range" min="0" max="100" value="90" />
+            </div>
+
+            <div class="result-box">
+              <div class="result-top">
+                <div>
+                  <div style="font-size:12.5px;font-weight:700;color:var(--ink-muted);margin-bottom:4px;">加權預估總分</div>
+                  <div class="result-score" id="totalScore">81.5</div>
+                </div>
+                <div class="result-msg" id="totalMsg">表現穩健，繼續保持！</div>
+              </div>
+              <div class="grade-bar-wrap">
+                <div class="grade-bar-fill" id="gradeBarFill" style="width:81.5%;"></div>
+                <div class="pass-marker" title="60 分及格線"></div>
+              </div>
+              <div class="pass-caption" style="position:relative;height:18px;">
+                <span style="position:absolute;left:0;">0</span>
+                <span style="position:absolute;left:60%;transform:translateX(-50%);font-weight:700;color:var(--ink);white-space:nowrap;">60 及格</span>
+                <span style="position:absolute;right:0;">100</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8-Step Teaching & Learning Workflow -->
+    <section class="section" id="workflow">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Teaching Strategies</div>
+            <h2 class="section-title">8 步驟專題學習流程</h2>
+            <p class="section-sub">老師會先完整示範一次並錄影供同學反覆觀摩，再由大家實際動手做出自己的雙語互動網頁報告！</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="toggleAllSteps">展開全部 8 步驟</button>
+        </div>
+
+        <div class="stepper-card">
+          <div class="stepper-rail" id="stepperRail" role="tablist" aria-label="學習步驟"></div>
+
+          <div class="step-detail-box" id="stepDetailBox">
+            <div class="step-detail-text">
+              <div class="step-detail-kicker" id="stepKicker">STEP 01 / 08</div>
+              <h3 id="stepTitle">挑選地球物理主題</h3>
+              <p id="stepBody">挑選一個感興趣的地球物理學科主題，預先準備好中文與英文的學科知識內容。</p>
+            </div>
+            <div class="step-nav-btns">
+              <button class="btn btn-secondary btn-sm" id="prevStepBtn">← 上一步</button>
+              <button class="btn btn-primary btn-sm" id="nextStepBtn">下一步 →</button>
+            </div>
+          </div>
+
+          <div class="all-steps-grid" id="allStepsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Official Course Reference -->
+    <section class="section" style="padding-top:10px;padding-bottom:64px;">
+      <div class="container">
+        <div class="resource-card">
+          <div>
+            <h2>課程內容參考平台</h2>
+            <p>課堂教材、範例程式與相關參考資源整理於授課教師的 Hugging Face Space，歡迎開學前先瀏覽並建立帳號。</p>
+            <span class="resource-url" id="refUrlText">https://huggingface.co/spaces/cwadayi/Geophysics_class</span>
+          </div>
+          <div class="resource-actions">
+            <a href="https://huggingface.co/spaces/cwadayi/Geophysics_class" target="_blank" rel="noopener noreferrer" class="btn btn-light">前往 Hugging Face ↗</a>
+            <button class="btn btn-ghost-light" id="copyUrlBtn">複製連結</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-notice">
+        <strong>課程規範提醒：</strong>請遵守智慧財產權觀念並使用正版教科書，不得不法影印、下載及散布；課程內容與討論亦遵守行政中立及性別平等相關法規。
+      </div>
+      <div class="footer-bottom">
+        <div>臺北市立大學 地球環境暨生物資源學系 · 地球物理通論（115 學年第 1 學期 · 教師：陳達毅）</div>
+        <div>內容依據官方課程綱要製作 · <a href="#top" style="color:var(--teal);font-weight:700;">回到頂端 ↑</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTopBtn" aria-label="回到頁面頂端">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15" />
+    </svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      // ----- Data faithfully derived from the syllabus PDF -----
+      const SYLLABUS = [
+        {
+          week: 1, date: "9/9",
+          title: "課程說明與系統安裝",
+          cats: ["ai", "knowledge"],
+          tags: ["課程介紹", "AI 與工具"],
+          detail: "課程介紹（上課方式、成績計算、課程內容）、地球物理概要、安裝 Python 環境、申請 GitHub 帳號，以及開始使用 Hermes Agent、Notion、Antigravity、OpenCode。",
+          note: "建議先準備筆電與常用帳號，完成本學期 AI 實作環境建置。"
+        },
+        {
+          week: 2, date: "9/16",
+          title: "地球物理介紹：PyGMT 繪製全球地圖",
+          cats: ["knowledge", "ai"],
+          tags: ["學科知識", "程式繪圖"],
+          detail: "透過 PyGMT 認識地球物理資料視覺化，實際繪製全球地圖。",
+          note: "銜接第 1 週安裝的 Python 環境，產出第一張地球科學地圖。"
+        },
+        {
+          week: 3, date: "9/23",
+          title: "地球物理知識：板塊構造（3D 列印）",
+          cats: ["knowledge"],
+          tags: ["板塊構造", "3D 列印"],
+          detail: "認識板塊構造概念，並結合 3D 列印進行立體視覺化與實作。",
+          note: "將抽象的板塊與地形構造轉化為可觸摸的實體模型。"
+        },
+        {
+          week: 4, date: "9/30",
+          title: "地球物理知識：板塊構造（3D 列印）",
+          cats: ["knowledge"],
+          tags: ["板塊構造", "3D 列印"],
+          detail: "延續板塊構造主題與 3D 列印課程實作。",
+          note: "加深對板塊邊界與地球內部動力機制的理解。"
+        },
+        {
+          week: 5, date: "10/7",
+          title: "校園野外實驗：折射探勘",
+          cats: ["field"],
+          tags: ["野外實驗", "震測折射"],
+          detail: "走出教室進行校園野外實驗，實際操作折射震測探勘。",
+          note: "親手體驗震源、檢波器佈設與野外資料蒐集流程。"
+        },
+        {
+          week: 6, date: "10/14",
+          title: "地球物理知識：折射探勘",
+          cats: ["knowledge"],
+          tags: ["震測折射", "學科知識"],
+          detail: "講解折射探勘之原理、資料分析與地下構造判讀。",
+          note: "對照前一週的野外實測經驗，整理並理解背後的物理原理。"
+        },
+        {
+          week: 7, date: "10/21",
+          title: "地球物理知識：折射探勘與期中考前準備",
+          cats: ["knowledge", "exam"],
+          tags: ["震測折射", "考前準備"],
+          detail: "折射探勘內容總結，並進行期中考前重點整理與準備。",
+          note: "建議複習前面週次的板塊構造與折射探勘觀念。"
+        },
+        {
+          week: 8, date: "10/28",
+          title: "期中考",
+          cats: ["exam"],
+          tags: ["期中考 (40%)"],
+          detail: "檢核前半學期所學之地球物理核心知識與方法理解。",
+          note: "評量佔比 40%，為學期重要里程碑。"
+        },
+        {
+          week: 9, date: "11/4",
+          title: "地球物理知識：重力（介紹 Antigravity IDE）",
+          cats: ["knowledge", "ai"],
+          tags: ["重力", "Antigravity"],
+          detail: "進入重力方法主題，並介紹 Antigravity IDE 輔助學習與網頁製作。",
+          note: "開始將重力知識與 AI 代理人開發工具結合。"
+        },
+        {
+          week: 10, date: "11/11",
+          title: "地球物理知識：重力（介紹 Hugging Face Space 與 OpenCode）",
+          cats: ["knowledge", "ai"],
+          tags: ["重力", "Hugging Face", "OpenCode"],
+          detail: "持續探討重力知識，並介紹 Hugging Face Space 部署平台與 OpenCode 工具。",
+          note: "學習把自己的分析結果與互動內容發布到線上平台。"
+        },
+        {
+          week: 11, date: "11/18",
+          title: "地球物理專題演講：中央研究院地球科學研究所 梁文宗老師",
+          cats: ["talk"],
+          tags: ["專題演講"],
+          detail: "邀請中央研究院地球科學研究所梁文宗老師進行地球物理專題演講。",
+          note: "近距離認識第一線地球科學研究視野與實務議題。"
+        },
+        {
+          week: 12, date: "11/25",
+          title: "地球物理專題演講：王禹翔",
+          cats: ["talk"],
+          tags: ["專題演講"],
+          detail: "地球物理專題演講，主講人：王禹翔。",
+          note: "透過跨講者交流拓展對地球物理多元應用的認識。"
+        },
+        {
+          week: 13, date: "12/2",
+          title: "校園野外實驗：重力探勘",
+          cats: ["field"],
+          tags: ["野外實驗", "重力探勘"],
+          detail: "第二場校園野外實驗，實際操作重力探勘觀測。",
+          note: "體驗重力異常量測與野外記錄注意事項。"
+        },
+        {
+          week: 14, date: "12/9",
+          title: "地球物理知識：重力探勘與應用",
+          cats: ["knowledge"],
+          tags: ["重力探勘", "學科知識"],
+          detail: "探討重力探勘的資料意義與實際應用領域。",
+          note: "將理論公式與第 13 週校園實測相互對照。"
+        },
+        {
+          week: 15, date: "12/16",
+          title: "綜合地球物理方法於地熱探勘的應用",
+          cats: ["knowledge"],
+          tags: ["地熱探勘", "綜合應用"],
+          detail: "整合多種地球物理方法，探討其在地熱資源探勘中的應用方式。",
+          note: "把整個學期的單一探勘方法串聯成綜合解題思維。"
+        },
+        {
+          week: 16, date: "12/23",
+          title: "期末專題發表（YouTube 影片與 GitHub 網頁）",
+          cats: ["exam", "ai"],
+          tags: ["期末發表", "GitHub 網頁", "YouTube"],
+          detail: "期末專題發表，製作 YouTube 影片與 GitHub 網頁，展現本學期的學習成果。",
+          note: "完整呈現「知識＋英文表達＋AI 網頁製作」的整合成果。"
+        },
+        {
+          week: 17, date: "12/30",
+          title: "專題演講：臺大地質系 郭陳澔老師",
+          cats: ["talk"],
+          tags: ["專題演講", "碳封存與地熱"],
+          detail: "台灣大學地質系教授郭陳澔老師演講，題目：「地球物理在碳封存與地熱的角色」。",
+          note: "了解地球物理在能源轉型與淨零減碳議題中的關鍵價值。"
+        },
+        {
+          week: 18, date: "1/6",
+          title: "機構參訪：中央氣象署地震測報中心",
+          cats: ["talk", "field"],
+          tags: ["機構參訪", "地震測報"],
+          detail: "參訪中央氣象署地震測報中心，實地了解國家級地震監測與測報運作。",
+          note: "將課堂學到的地球物理知識連結到真實社會防災工作。"
+        }
+      ];
+
+      const TOPICS = {
+        seismic: {
+          title: "震測探勘", en: "Seismic Methods",
+          desc: "利用地震波在地層中傳播的速度、反射與折射特性來推測地底分層與構造，適合認識地下淺層與深層結構。",
+          weeks: "第 5–7 週（含折射探勘野外實驗）、第 18 週參訪",
+          app: "工程場址調查、地下構造與地震防災"
+        },
+        gravity: {
+          title: "重力探勘", en: "Gravity Methods",
+          desc: "藉由量測地表微小的重力場變化，推測地下岩石密度的分布差異，找出高密度或低密度異常構造。",
+          weeks: "第 9–10 週、第 13–14 週（含重力探勘野外實驗）",
+          app: "地質構造判釋、地下岩體分布調查"
+        },
+        geothermal: {
+          title: "地熱探勘", en: "Geothermal Exploration",
+          desc: "探討地球內部熱量與地溫分布，課程中更進一步結合多種地球物理方法，綜合評估地熱潛能區域。",
+          weeks: "第 15 週綜合應用、第 17 週郭陳澔老師演講",
+          app: "再生能源開發、碳封存與地熱評估"
+        },
+        geoelectric: {
+          title: "地電方法", en: "Geoelectric Methods",
+          desc: "依據不同地層與含水狀況在導電性（電阻率）上的差異，協助推斷地下含水層、裂隙或地層性質。",
+          weeks: "課程核心知識重點之一（可作為專題探索主題）",
+          app: "地下水調查、環境與地熱輔助探勘"
+        },
+        geomagnetic: {
+          title: "地磁方法", en: "Geomagnetic Methods",
+          desc: "透過觀測地磁場的空間變化，研究岩石磁性差異與地球磁場特徵，輔助判讀地下構造與地質演化。",
+          weeks: "課程核心知識重點之一（可作為專題探索主題）",
+          app: "地質構造填圖、磁性岩體探測"
+        },
+        plate: {
+          title: "板塊構造", en: "Plate Tectonics",
+          desc: "從全球尺度理解地球岩石圈板塊的運動與邊界作用，解釋地震、火山與造山運動的根本機制。",
+          weeks: "第 2 週 PyGMT 地圖、第 3–4 週（3D 列印）",
+          app: "全球地震分布判讀、地形與災害理解"
+        }
+      };
+
+      const ROLES = {
+        bg: "<strong>背景說明：</strong>交代這個主題為什麼重要、工程或科學上通常在什麼情境需要這項地球物理方法。",
+        problem: "<strong>提出問題：</strong>點出要解決的具體疑問，例如「如何知道地表下方的岩層深度與構造？」",
+        reason: "<strong>解釋原因：</strong>說明現象發生的物理理由，幫助讀者理解為何選用特定觀測方法。",
+        analysis: "<strong>推理分析：</strong>依據觀測資料或公式進行邏輯推演，從現象一步步推論地下狀態。",
+        summary: "<strong>總結：</strong>用簡單清楚的一兩句話收束重點，讓報告結尾乾淨有力。"
+      };
+
+      const AI_FLOWS = {
+        schedule: [
+          {
+            step: "STEP 01", name: "使用者 Telegram",
+            desc: "<strong>排程觸發：</strong>使用者在 Telegram 建立定時排程或發送指令，啟動自動化資訊蒐集任務。"
+          },
+          {
+            step: "STEP 02", name: "Hermes Agent",
+            desc: "<strong>自動蒐集與整理：</strong>AI 機器人依照排程自動到網路搜尋與收集地球物理相關資訊並進行初步彙整。"
+          },
+          {
+            step: "STEP 03", name: "Notion 資料庫",
+            desc: "<strong>結構化歸檔：</strong>將整理完成的資料自動寫入 Notion 資料庫，累積成可隨時檢索的個人知識庫。"
+          }
+        ],
+        agent: [
+          {
+            step: "STEP 01", name: "Hermes Agent",
+            desc: "<strong>任務分派：</strong>由 AI 機器人擔任指揮角色，整理需求並呼叫下一階段的 AI 代理人執行任務。"
+          },
+          {
+            step: "STEP 02", name: "Antigravity",
+            desc: "<strong>實作與製作網頁：</strong>接收任務後處理資料、撰寫程式，產出課程所需的報告與互動式網頁。"
+          },
+          {
+            step: "STEP 03", name: "Hermes Agent",
+            desc: "<strong>成果回傳彙整：</strong>確認 Antigravity 產出的內容與進度，將關鍵結果回收並整理成摘要。"
+          },
+          {
+            step: "STEP 04", name: "Notion 資料庫",
+            desc: "<strong>成果歸檔與追蹤：</strong>最後統一存放回 Notion 資料庫，完成可重複執行的課程自動化工作流。"
+          }
+        ]
+      };
+
+      const STEPS_8 = [
+        { short: "挑選主題", title: "挑選地球物理學科主題", body: "挑選一個地球物理學科主題，預先準備好中文與英文的學科知識內容。" },
+        { short: "英文拆解", title: "將英文進行拆解與分類", body: "把學科內容用到的英文逐句拆解，分類為背景說明、方法、原理、資料等不同功能。" },
+        { short: "專有名詞", title: "列出相關英文專有名詞", body: "整理該主題必備的核心英文專有名詞，建立清楚易查的雙語詞彙清單。" },
+        { short: "常用句型", title: "列出常用句型", body: "摘錄可以重複套用的簡單英文句型，幫助自己有條理地串聯科學概念。" },
+        { short: "AI 網頁", title: "透過 AI Agent 製作成網頁報告", body: "運用 AI Agent 將彙整好的主題內容與資料，製作成互動式網頁形式來呈現。" },
+        { short: "雙語發表", title: "以中英文進行報告並接受提問", body: "站上台以中英文清楚介紹你的主題與網頁成果，並回應老師與同學的提問。" },
+        { short: "示範觀摩", title: "老師完整示範並錄影", body: "老師會在課堂中完整示範一次整體流程並錄影，讓同學能依照步驟反覆觀摩學習。" },
+        { short: "動手實作", title: "安排作業實際操作流程", body: "實際動手走完從主題整理、英文拆解到 AI 網頁產出的完整作業流程。" }
+      ];
+
+      // ----- Helper Toast -----
+      const toastEl = document.getElementById("toast");
+      let toastTimer;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
+
+      // ----- Scroll Progress & Back to Top -----
+      const progressEl = document.getElementById("scrollProgress");
+      const toTopBtn = document.getElementById("toTopBtn");
+      const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
+      const sections = navLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+
+      window.addEventListener("scroll", () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        progressEl.style.width = pct + "%";
+        toTopBtn.classList.toggle("show", scrollTop > 420);
+
+        let currentId = "";
+        for (const sec of sections) {
+          if (scrollTop >= sec.offsetTop - 130) currentId = sec.id;
+        }
+        navLinks.forEach(a => {
+          a.classList.toggle("active", a.getAttribute("href") === "#" + currentId);
+        });
+      }, { passive: true });
+
+      toTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+      // ----- Mobile Menu -----
+      const mobileToggle = document.getElementById("mobileToggle");
+      const mobileMenu = document.getElementById("mobileMenu");
+      mobileToggle.addEventListener("click", () => {
+        const isOpen = mobileMenu.classList.toggle("open");
+        mobileToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+      mobileMenu.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.remove("open");
+          mobileToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      // ----- Hero Interactive Lab -----
+      const labStage = document.getElementById("labStage");
+      const labCaption = document.getElementById("labCaption");
+      const labActionBtn = document.getElementById("labActionBtn");
+      const modeSeismic = document.getElementById("modeSeismic");
+      const modeGravity = document.getElementById("modeGravity");
+      const modeGeothermal = document.getElementById("modeGeothermal");
+      const layerGravityChart = document.getElementById("layerGravityChart");
+      const gravityCurvePath = document.getElementById("gravityCurvePath");
+      const gravityPeakDot = document.getElementById("gravityPeakDot");
+      const gravityLabelText = document.getElementById("gravityLabelText");
+      const anomalyBody = document.getElementById("anomalyBody");
+      const anomalyBodyText = document.getElementById("anomalyBodyText");
+
+      let currentLabMode = "seismic";
+      let gravityIsDense = true;
+
+      function triggerSeismicAnim() {
+        labStage.classList.remove("animating-seismic");
+        void labStage.offsetWidth;
+        labStage.classList.add("animating-seismic");
+      }
+
+      function setLabMode(mode) {
+        currentLabMode = mode;
+        document.querySelectorAll(".lab-tab").forEach(b => {
+          const active = b.dataset.mode === mode;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+
+        modeSeismic.style.display = mode === "seismic" ? "" : "none";
+        modeGravity.style.display = mode === "gravity" ? "" : "none";
+        layerGravityChart.style.display = mode === "gravity" ? "" : "none";
+        modeGeothermal.style.display = mode === "geothermal" ? "" : "none";
+        labStage.classList.remove("heat-active");
+
+        if (mode === "seismic") {
+          labCaption.innerHTML = '<strong>震測折射原理：</strong>震波穿過軟硬不同地層時會發生折射，量測抵達各檢波器的時間差即可推測地層深度。<div class="lab-week-ref">對應課綱：第 5–7 週（含校園野外實驗）</div>';
+          labActionBtn.textContent = "觸發震波動畫";
+          triggerSeismicAnim();
+        } else if (mode === "gravity") {
+          labCaption.innerHTML = '<strong>重力異常概念：</strong>地下若有高密度或低密度岩體，會造成地表重力值出現正異常或負異常。<div class="lab-week-ref">對應課綱：第 9–10、13–14 週（含重力探勘實驗）</div>';
+          labActionBtn.textContent = gravityIsDense ? "切換為低密度空洞" : "切換為高密度岩體";
+        } else {
+          labCaption.innerHTML = '<strong>地熱綜合探勘：</strong>整合震測、重力與地電等多種地球物理方法，協助判讀地下熱源與儲集構造。<div class="lab-week-ref">對應課綱：第 15 週、第 17 週專題演講</div>';
+          labActionBtn.textContent = "啟動熱源示意";
+          labStage.classList.add("heat-active");
+        }
+      }
+
+      document.querySelectorAll(".lab-tab").forEach(btn => {
+        btn.addEventListener("click", () => setLabMode(btn.dataset.mode));
+      });
+
+      labActionBtn.addEventListener("click", () => {
+        if (currentLabMode === "seismic") {
+          triggerSeismicAnim();
+        } else if (currentLabMode === "gravity") {
+          gravityIsDense = !gravityIsDense;
+          if (gravityIsDense) {
+            gravityCurvePath.setAttribute("d", "M60 52 C150 52, 200 50, 270 22 C340 50, 390 52, 480 52");
+            gravityPeakDot.setAttribute("cy", "22");
+            gravityLabelText.setAttribute("x", "284");
+            gravityLabelText.setAttribute("y", "26");
+            gravityLabelText.textContent = "正異常 (高密度體)";
+            anomalyBody.setAttribute("fill", "#5D6B73");
+            anomalyBody.setAttribute("stroke", "#36424A");
+            anomalyBodyText.textContent = "高密度岩體";
+            labActionBtn.textContent = "切換為低密度空洞";
+          } else {
+            gravityCurvePath.setAttribute("d", "M60 52 C150 52, 200 54, 270 78 C340 54, 390 52, 480 52");
+            gravityPeakDot.setAttribute("cy", "78");
+            gravityLabelText.setAttribute("x", "284");
+            gravityLabelText.setAttribute("y", "82");
+            gravityLabelText.textContent = "負異常 (低密度體)";
+            anomalyBody.setAttribute("fill", "#E8D8BE");
+            anomalyBody.setAttribute("stroke", "#9E8460");
+            anomalyBodyText.setAttribute("fill", "#4D4438");
+            anomalyBodyText.textContent = "低密度空間";
+            labActionBtn.textContent = "切換為高密度岩體";
+          }
+          if (gravityIsDense) anomalyBodyText.setAttribute("fill", "#fff");
+        } else {
+          const isActive = labStage.classList.toggle("heat-active");
+          labActionBtn.textContent = isActive ? "暫停熱源示意" : "啟動熱源示意";
+        }
+      });
+
+      // Trigger initial subtle seismic animation once loaded
+      setTimeout(triggerSeismicAnim, 450);
+
+      // ----- Pillar Tabs -----
+      document.querySelectorAll(".pillar-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          const target = tab.dataset.pillar;
+          document.querySelectorAll(".pillar-tab").forEach(t => {
+            const active = t === tab;
+            t.classList.toggle("active", active);
+            t.setAttribute("aria-selected", String(active));
+          });
+          document.querySelectorAll(".pillar-panel").forEach(p => {
+            p.classList.toggle("active", p.id === "panel-" + target);
+          });
+        });
+      });
+
+      // ----- Pillar 1: Topic Chips -----
+      document.querySelectorAll(".topic-chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          const data = TOPICS[chip.dataset.topic];
+          if (!data) return;
+          document.querySelectorAll(".topic-chip").forEach(c => c.classList.toggle("active", c === chip));
+          document.getElementById("topicTitle").textContent = data.title;
+          document.getElementById("topicEn").textContent = data.en;
+          document.getElementById("topicDesc").textContent = data.desc;
+          document.getElementById("topicWeeks").textContent = data.weeks;
+          document.getElementById("topicApp").textContent = data.app;
+        });
+      });
+
+      // ----- Pillar 2: English Dissector -----
+      document.querySelectorAll(".role-chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          document.querySelectorAll(".role-chip").forEach(c => c.classList.toggle("active", c === chip));
+          document.getElementById("roleExplain").innerHTML = ROLES[chip.dataset.role] || "";
+        });
+      });
+
+      document.querySelectorAll(".en-word").forEach(word => {
+        word.addEventListener("click", () => {
+          document.querySelectorAll(".en-word").forEach(w => w.classList.toggle("active", w === word));
+          document.getElementById("vocabTerm").textContent = word.dataset.word;
+          document.getElementById("vocabDef").textContent = word.dataset.mean;
+        });
+      });
+
+      // ----- Pillar 3: AI Workflow Simulator -----
+      let currentFlow = "schedule";
+      let activeFlowIdx = 0;
+      let flowTimer = null;
+      const flowTrack = document.getElementById("flowTrack");
+      const flowDesc = document.getElementById("flowDesc");
+
+      function renderFlow() {
+        const steps = AI_FLOWS[currentFlow];
+        flowTrack.innerHTML = "";
+        steps.forEach((item, idx) => {
+          const node = document.createElement("button");
+          node.type = "button";
+          node.className = "flow-node" + (idx === activeFlowIdx ? " active" : "");
+          node.innerHTML = `<div class="node-step">${item.step}</div><div class="node-name">${item.name}</div>`;
+          node.addEventListener("click", () => {
+            clearInterval(flowTimer);
+            activeFlowIdx = idx;
+            renderFlow();
+          });
+          flowTrack.appendChild(node);
+          if (idx < steps.length - 1) {
+            const arrow = document.createElement("div");
+            arrow.className = "flow-arrow";
+            arrow.textContent = "→";
+            arrow.setAttribute("aria-hidden", "true");
+            flowTrack.appendChild(arrow);
+          }
+        });
+        flowDesc.innerHTML = steps[activeFlowIdx].desc;
+      }
+
+      document.querySelectorAll(".flow-mode-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          clearInterval(flowTimer);
+          currentFlow = btn.dataset.flow;
+          activeFlowIdx = 0;
+          document.querySelectorAll(".flow-mode-btn").forEach(b => b.classList.toggle("active", b === btn));
+          renderFlow();
+        });
+      });
+
+      document.getElementById("runFlowBtn").addEventListener("click", () => {
+        clearInterval(flowTimer);
+        activeFlowIdx = 0;
+        renderFlow();
+        const total = AI_FLOWS[currentFlow].length;
+        flowTimer = setInterval(() => {
+          activeFlowIdx++;
+          if (activeFlowIdx >= total) {
+            clearInterval(flowTimer);
+            showToast("工作流程模擬完成！");
+            return;
+          }
+          renderFlow();
+        }, 950);
+      });
+
+      renderFlow();
+
+      // ----- Syllabus Rendering, Filtering & Progress -----
+      const STORAGE_KEY = "utaipei_geophysics_115_done";
+      let doneWeeks = new Set();
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        if (Array.isArray(saved)) doneWeeks = new Set(saved);
+      } catch (_) {}
+
+      let activeCat = "all";
+      let searchQuery = "";
+      let activeView = "timeline";
+      const expandedWeeks = new Set([1]);
+
+      const syllabusList = document.getElementById("syllabusList");
+      const trackerFill = document.getElementById("trackerFill");
+      const trackerCount = document.getElementById("trackerCount");
+      const trackerReset = document.getElementById("trackerReset");
+
+      function saveDone() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(doneWeeks)));
+        } catch (_) {}
+      }
+
+      function updateProgressUI() {
+        const count = doneWeeks.size;
+        trackerFill.style.width = ((count / SYLLABUS.length) * 100) + "%";
+        trackerCount.textContent = `${count} / ${SYLLABUS.length} 週`;
+        trackerReset.style.display = count > 0 ? "inline-block" : "none";
+      }
+
+      function tagClass(cat) {
+        if (cat === "field") return "tag-teal";
+        if (cat === "talk") return "tag-amber";
+        if (cat === "exam") return "tag-coral";
+        if (cat === "ai") return "tag-blue";
+        return "";
+      }
+
+      function renderSyllabus() {
+        syllabusList.className = "syllabus-list " + (activeView === "grid" ? "grid-view" : "timeline-view");
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = SYLLABUS.filter(item => {
+          const matchCat = activeCat === "all" || item.cats.includes(activeCat);
+          const haystack = `w${item.week} 第${item.week}週 ${item.date} ${item.title} ${item.detail} ${item.tags.join(" ")}`.toLowerCase();
+          const matchQ = !q || haystack.includes(q);
+          return matchCat && matchQ;
+        });
+
+        if (filtered.length === 0) {
+          syllabusList.innerHTML = `
+            <div class="empty-state" style="grid-column: 1 / -1;">
+              <p style="margin:0 0 12px;font-weight:700;">找不到符合「${searchQuery.replace(/[<>&"]/g, "")}」的課程週次</p>
+              <button class="btn btn-secondary btn-sm" id="resetFilterBtn">重設篩選條件</button>
+            </div>
+          `;
+          document.getElementById("resetFilterBtn").addEventListener("click", () => {
+            activeCat = "all";
+            searchQuery = "";
+            document.getElementById("syllabusSearch").value = "";
+            document.querySelectorAll(".filter-pill").forEach(p => p.classList.toggle("active", p.dataset.cat === "all"));
+            renderSyllabus();
+          });
+          return;
+        }
+
+        syllabusList.innerHTML = filtered.map(item => {
+          const isDone = doneWeeks.has(item.week);
+          const isExpanded = expandedWeeks.has(item.week);
+          const tagHtml = item.tags.map((t, i) => {
+            const cls = tagClass(item.cats[Math.min(i, item.cats.length - 1)]);
+            return `<span class="tag ${cls}">${t}</span>`;
+          }).join("");
+
+          return `
+            <article class="week-item ${isDone ? "done" : ""} ${isExpanded ? "expanded" : ""}" data-week="${item.week}">
+              <div class="week-head" role="button" tabindex="0" aria-expanded="${isExpanded}">
+                <button type="button" class="week-check" data-check="${item.week}" aria-label="標記第 ${item.week} 週${isDone ? "未完成" : "已完成"}">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </button>
+                <div class="week-badge">
+                  <span class="week-num">WEEK ${String(item.week).padStart(2, "0")}</span>
+                  <span class="week-date">${item.date}</span>
+                </div>
+                <div class="week-main">
+                  <div class="week-title">${item.title}</div>
+                  <div class="week-tags">${tagHtml}</div>
+                </div>
+                <div class="week-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </div>
+              </div>
+              <div class="week-body">
+                <div>${item.detail}</div>
+                <div class="week-highlight"><strong>學習小提示：</strong>${item.note}</div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        // Bind events
+        syllabusList.querySelectorAll(".week-check").forEach(btn => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const w = Number(btn.dataset.check);
+            if (doneWeeks.has(w)) {
+              doneWeeks.delete(w);
+            } else {
+              doneWeeks.add(w);
+            }
+            saveDone();
+            updateProgressUI();
+            renderSyllabus();
+          });
+        });
+
+        syllabusList.querySelectorAll(".week-head").forEach(head => {
+          const toggleExpand = () => {
+            const w = Number(head.parentElement.dataset.week);
+            if (expandedWeeks.has(w)) expandedWeeks.delete(w);
+            else expandedWeeks.add(w);
+            head.parentElement.classList.toggle("expanded");
+            head.setAttribute("aria-expanded", String(expandedWeeks.has(w)));
+          };
+          head.addEventListener("click", toggleExpand);
+          head.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              toggleExpand();
+            }
+          });
+        });
+      }
+
+      document.querySelectorAll(".filter-pill").forEach(pill => {
+        pill.addEventListener("click", () => {
+          activeCat = pill.dataset.cat;
+          document.querySelectorAll(".filter-pill").forEach(p => p.classList.toggle("active", p === pill));
+          renderSyllabus();
+        });
+      });
+
+      document.getElementById("syllabusSearch").addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        renderSyllabus();
+      });
+
+      document.querySelectorAll(".view-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeView = btn.dataset.view;
+          document.querySelectorAll(".view-btn").forEach(b => b.classList.toggle("active", b === btn));
+          renderSyllabus();
+        });
+      });
+
+      trackerReset.addEventListener("click", () => {
+        doneWeeks.clear();
+        saveDone();
+        updateProgressUI();
+        renderSyllabus();
+        showToast("已清除學習進度紀錄");
+      });
+
+      updateProgressUI();
+      renderSyllabus();
+
+      // ----- Donut Chart Interaction -----
+      const SEG_DATA = {
+        homework: { pct: "50%", label: "作業", color: "#0F766E" },
+        midterm: { pct: "40%", label: "期中考", color: "#D95D39" },
+        classwork: { pct: "10%", label: "平時成績", color: "#C47F17" }
+      };
+
+      function activateSeg(key) {
+        const info = SEG_DATA[key];
+        if (!info) return;
+        document.getElementById("donutPct").textContent = info.pct;
+        document.getElementById("donutLabel").textContent = info.label;
+        document.querySelectorAll(".donut-segment").forEach(el => {
+          const isMatch = el.dataset.seg === key;
+          el.classList.toggle("active", isMatch);
+          el.style.opacity = isMatch ? "1" : "0.62";
+        });
+        document.querySelectorAll(".legend-item").forEach(el => {
+          el.classList.toggle("active", el.dataset.seg === key);
+        });
+      }
+
+      document.querySelectorAll(".donut-segment, .legend-item").forEach(el => {
+        el.addEventListener("click", () => activateSeg(el.dataset.seg));
+        el.addEventListener("mouseenter", () => activateSeg(el.dataset.seg));
+      });
+
+      // ----- Grade Calculator -----
+      const slHomework = document.getElementById("slHomework");
+      const slMidterm = document.getElementById("slMidterm");
+      const slClass = document.getElementById("slClass");
+      const valHomework = document.getElementById("valHomework");
+      const valMidterm = document.getElementById("valMidterm");
+      const valClass = document.getElementById("valClass");
+      const totalScoreEl = document.getElementById("totalScore");
+      const totalMsgEl = document.getElementById("totalMsg");
+      const gradeBarFill = document.getElementById("gradeBarFill");
+
+      function updateGrade() {
+        const hw = Number(slHomework.value);
+        const mid = Number(slMidterm.value);
+        const cls = Number(slClass.value);
+        valHomework.textContent = `${hw} 分`;
+        valMidterm.textContent = `${mid} 分`;
+        valClass.textContent = `${cls} 分`;
+
+        const total = hw * 0.5 + mid * 0.4 + cls * 0.1;
+        totalScoreEl.textContent = total.toFixed(1);
+        gradeBarFill.style.width = `${Math.min(100, Math.max(0, total))}%`;
+
+        if (total >= 88) {
+          totalScoreEl.style.color = "#0F766E";
+          gradeBarFill.style.backgroundColor = "#0F766E";
+          totalMsgEl.style.backgroundColor = "#E5F4F2";
+          totalMsgEl.style.color = "#0A5852";
+          totalMsgEl.textContent = "超強表現！妥妥拿高分";
+        } else if (total >= 75) {
+          totalScoreEl.style.color = "#0F766E";
+          gradeBarFill.style.backgroundColor = "#14B8A6";
+          totalMsgEl.style.backgroundColor = "#E5F4F2";
+          totalMsgEl.style.color = "#0A5852";
+          totalMsgEl.textContent = "表現穩健，繼續保持！";
+        } else if (total >= 60) {
+          totalScoreEl.style.color = "#C47F17";
+          gradeBarFill.style.backgroundColor = "#C47F17";
+          totalMsgEl.style.backgroundColor = "#FDF3E1";
+          totalMsgEl.style.color = "#96600C";
+          totalMsgEl.textContent = "已過及格線，再拚一下更安心";
+        } else {
+          totalScoreEl.style.color = "#D95D39";
+          gradeBarFill.style.backgroundColor = "#D95D39";
+          totalMsgEl.style.backgroundColor = "#FCEEE9";
+          totalMsgEl.style.color = "#B24423";
+          totalMsgEl.textContent = "快拉高作業分數（佔 50%）救援！";
+        }
+      }
+
+      [slHomework, slMidterm, slClass].forEach(sl => sl.addEventListener("input", updateGrade));
+
+      document.querySelectorAll(".preset-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const p = btn.dataset.preset;
+          if (p === "pass") { slHomework.value = 65; slMidterm.value = 55; slClass.value = 75; }
+          if (p === "high") { slHomework.value = 92; slMidterm.value = 86; slClass.value = 95; }
+          if (p === "rescue") { slHomework.value = 95; slMidterm.value = 45; slClass.value = 85; }
+          updateGrade();
+        });
+      });
+
+      updateGrade();
+
+      // ----- 8-Step Learning Workflow -----
+      const stepperRail = document.getElementById("stepperRail");
+      const allStepsGrid = document.getElementById("allStepsGrid");
+      const toggleAllSteps = document.getElementById("toggleAllSteps");
+      let currentStep = 0;
+
+      function renderSteps() {
+        stepperRail.innerHTML = STEPS_8.map((st, idx) => `
+          <button type="button" class="step-node ${idx === currentStep ? "active" : ""}" data-step="${idx}" role="tab" aria-selected="${idx === currentStep}">
+            <span class="step-node-num">${String(idx + 1).padStart(2, "0")}</span>
+            <span class="step-node-short">${st.short}</span>
+          </button>
+        `).join("");
+
+        stepperRail.querySelectorAll(".step-node").forEach(btn => {
+          btn.addEventListener("click", () => {
+            currentStep = Number(btn.dataset.step);
+            renderSteps();
+          });
+        });
+
+        const st = STEPS_8[currentStep];
+        document.getElementById("stepKicker").textContent = `STEP ${String(currentStep + 1).padStart(2, "0")} / 08`;
+        document.getElementById("stepTitle").textContent = st.title;
+        document.getElementById("stepBody").textContent = st.body;
+        document.getElementById("prevStepBtn").disabled = currentStep === 0;
+        document.getElementById("nextStepBtn").disabled = currentStep === STEPS_8.length - 1;
+      }
+
+      document.getElementById("prevStepBtn").addEventListener("click", () => {
+        if (currentStep > 0) { currentStep--; renderSteps(); }
+      });
+      document.getElementById("nextStepBtn").addEventListener("click", () => {
+        if (currentStep < STEPS_8.length - 1) { currentStep++; renderSteps(); }
+      });
+
+      allStepsGrid.innerHTML = STEPS_8.map((st, idx) => `
+        <div class="mini-step">
+          <div class="mini-step-num">${idx + 1}</div>
+          <div>
+            <h4>${st.title}</h4>
+            <p>${st.body}</p>
+          </div>
+        </div>
+      `).join("");
+
+      toggleAllSteps.addEventListener("click", () => {
+        const isOpen = allStepsGrid.classList.toggle("open");
+        toggleAllSteps.textContent = isOpen ? "收合全部步驟" : "展開全部 8 步驟";
+      });
+
+      renderSteps();
+
+      // ----- Copy Reference URL -----
+      document.getElementById("copyUrlBtn").addEventListener("click", async () => {
+        const url = document.getElementById("refUrlText").textContent.trim();
+        try {
+          await navigator.clipboard.writeText(url);
+          showToast("已複製課程平台連結！");
+        } catch (_) {
+          const ta = document.createElement("textarea");
+          ta.value = url;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          showToast("已複製課程平台連結！");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
